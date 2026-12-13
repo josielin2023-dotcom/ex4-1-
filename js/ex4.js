@@ -16,84 +16,87 @@ $(document).ready(function(){
     var $tabs = $(".list");
     var $contents = $(".content");
 
+/* =====================================
+   02. RESPONSIVE NAVIGATION
+===================================== */
 
-    /* =====================================
-       02. RESPONSIVE NAVIGATION
-    ===================================== */
+function checkWindow(){
 
-    function checkWindow(){
+    var windowWidth = window.innerWidth;
 
-        var windowWidth = window.innerWidth;
+    // 停止正在執行的動畫
+    $nav.stop(true, true);
 
-        if(windowWidth > 768){
+    if(windowWidth > 768){
 
-            // 桌機：顯示導覽列
-            $nav.stop(true, true).show();
+        // 桌機：清除手機版留下的行內樣式
+        $nav.removeAttr("style");
 
-            $menu.attr("aria-expanded", "true");
+        $menu.attr("aria-expanded", "true");
 
-        }else{
+    }else{
 
-            // 手機：預設收起
-            $nav.stop(true, true).hide();
+        // 手機：預設收起導覽列
+        $nav.css("display", "none");
 
-            $menu.attr("aria-expanded", "false");
-
-        }
+        $menu.attr("aria-expanded", "false");
 
     }
 
+}
 
-    // 初始執行
+
+// 初始執行
+checkWindow();
+
+
+// 視窗縮放時重新判斷
+$(window).on("resize", function(){
+
     checkWindow();
 
+});
 
-    // 視窗縮放時重新判斷
-    $(window).on("resize", function(){
 
-        checkWindow();
+   /* =====================================
+   03. HAMBURGER MENU
+===================================== */
+
+function toggleMenu(){
+
+    if(window.innerWidth > 768){
+        return;
+    }
+
+    $nav.stop(true, true).slideToggle(300, function(){
+
+        var isOpen = $nav.is(":visible");
+
+        $menu.attr(
+            "aria-expanded",
+            isOpen ? "true" : "false"
+        );
 
     });
 
+}
 
-    /* =====================================
-       03. HAMBURGER MENU
-    ===================================== */
 
-    function toggleMenu(){
+$menu.on("click keydown", function(e){
 
-        $nav.stop(true, true).slideToggle(300, function(){
+    if(
+        e.type === "click" ||
+        e.key === "Enter" ||
+        e.key === " "
+    ){
 
-            var isOpen = $nav.is(":visible");
+        e.preventDefault();
 
-            $menu.attr(
-                "aria-expanded",
-                isOpen ? "true" : "false"
-            );
-
-        });
+        toggleMenu();
 
     }
 
-
-    // 點擊與鍵盤操作
-    $menu.on("click keydown", function(e){
-
-        if(
-            e.type === "click" ||
-            e.key === "Enter" ||
-            e.key === " "
-        ){
-
-            e.preventDefault();
-
-            toggleMenu();
-
-        }
-
-    });
-
-
+});
     /* =====================================
        04. MOBILE NAV LINK
     ===================================== */
